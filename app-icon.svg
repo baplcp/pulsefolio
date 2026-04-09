@@ -1,0 +1,60 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="138" y1="118" x2="880" y2="912" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B1B59"/>
+      <stop offset="0.5" stop-color="#261238"/>
+      <stop offset="1" stop-color="#150C20"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="226" y1="184" x2="792" y2="816" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="lineGlow" x1="266" y1="722" x2="770" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF95D6"/>
+      <stop offset="0.52" stop-color="#B58CFF"/>
+      <stop offset="1" stop-color="#95E7FF"/>
+    </linearGradient>
+    <filter id="panelShadow" x="128" y="124" width="768" height="784" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="36"/>
+      <feGaussianBlur stdDeviation="34"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0509804 0 0 0 0 0.027451 0 0 0 0 0.0901961 0 0 0 0.38 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+    <filter id="lineShadow" x="212" y="272" width="640" height="504" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="18" result="effect1_foregroundBlur_1_1"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <circle cx="250" cy="188" r="182" fill="#D69BFF" fill-opacity="0.14"/>
+  <circle cx="820" cy="810" r="220" fill="#7FCBFF" fill-opacity="0.08"/>
+
+  <g filter="url(#panelShadow)">
+    <rect x="164" y="160" width="696" height="696" rx="198" fill="url(#panel)"/>
+    <rect x="166" y="162" width="692" height="692" rx="196" stroke="white" stroke-opacity="0.08" stroke-width="4"/>
+
+    <rect x="228" y="220" width="568" height="180" rx="56" fill="white" fill-opacity="0.1"/>
+    <text x="302" y="286" fill="#D7CBEB" font-family="SF Pro Display, Manrope, Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="0.16em">PORTFOLIO</text>
+    <text x="302" y="350" fill="#FBF9FF" font-family="SF Pro Display, Manrope, Arial, sans-serif" font-size="84" font-weight="700">12.4M</text>
+
+    <rect x="228" y="446" width="568" height="314" rx="72" fill="white" fill-opacity="0.1"/>
+
+    <g filter="url(#lineShadow)">
+      <path d="M294 676C342 646 387 618 432 586C475 555 508 560 545 522C582 484 613 418 664 388C695 370 725 363 758 362" stroke="url(#lineGlow)" stroke-opacity="0.32" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <path d="M294 676C342 646 387 618 432 586C475 555 508 560 545 522C582 484 613 418 664 388C695 370 725 363 758 362" stroke="url(#lineGlow)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="758" cy="362" r="20" fill="#FBF9FF"/>
+    <circle cx="758" cy="362" r="36" fill="#FBF9FF" fill-opacity="0.1"/>
+
+    <rect x="306" y="696" width="148" height="10" rx="5" fill="#89F0B7"/>
+    <rect x="478" y="696" width="126" height="10" rx="5" fill="#90BFFF"/>
+    <rect x="628" y="696" width="94" height="10" rx="5" fill="#FFD380"/>
+  </g>
+</svg>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulsefolio 投資管理 App</title>
+    <meta
+      name="description"
+      content="Pulsefolio 是一個可直接部署的投資管理儀表板網頁，展示資產總覽、配置比例與持倉明細。"
+    />
+    <meta name="theme-color" content="#12081d" />
+    <meta property="og:title" content="Pulsefolio 投資管理 App" />
+    <meta
+      property="og:description"
+      content="用網頁展示投資總覽、資產配置與持倉明細的互動式儀表板。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./app-icon.svg" />
+    <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="scene">
+      <div class="phone-frame">
+        <div class="phone-glow"></div>
+        <main class="app-screen">
+          <header class="status-block">
+            <div>
+              <p class="eyebrow">週四, 4 月 9 日</p>
+              <h1>資產總覽</h1>
+            </div>
+            <button class="icon-button" aria-label="通知">◎</button>
+          </header>
+
+          <section class="hero-card">
+            <div class="hero-top">
+              <div>
+                <p class="label">淨資產</p>
+                <h2 id="net-worth">NT$ 12,486,200</h2>
+              </div>
+              <span class="trend-chip positive" id="net-growth">+8.42%</span>
+            </div>
+
+            <p class="hero-subtext" id="hero-subtext">今日損益 + NT$ 86,540，較上月增加 NT$ 972,400</p>
+
+            <div class="range-tabs" aria-label="績效區間切換">
+              <button class="range-tab active" data-range="1d" type="button">1D</button>
+              <button class="range-tab" data-range="1w" type="button">1W</button>
+              <button class="range-tab" data-range="1m" type="button">1M</button>
+              <button class="range-tab" data-range="1y" type="button">1Y</button>
+            </div>
+
+            <div class="hero-chart" id="hero-chart" aria-label="資產走勢圖">
+              <div class="chart-area" id="chart-area"></div>
+              <div class="chart-line" id="chart-line"></div>
+              <div class="chart-points" id="chart-points"></div>
+            </div>
+
+            <div class="hero-stats">
+              <article>
+                <span>可投資現金</span>
+                <strong id="cash-value">NT$ 1.25M</strong>
+              </article>
+              <article>
+                <span>年化報酬</span>
+                <strong id="annual-return">12.8%</strong>
+              </article>
+              <article>
+                <span>股息預估</span>
+                <strong id="dividend-forecast">NT$ 248K</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Overview</p>
+                <h3>Dashboard</h3>
+              </div>
+              <a href="#">全部</a>
+            </div>
+
+            <div class="dashboard-grid">
+              <article class="mini-card accent-blue">
+                <span>最大持倉</span>
+                <strong id="largest-holding">2330 台積電</strong>
+                <p id="largest-holding-share">佔總資產 23.9%</p>
+              </article>
+              <article class="mini-card accent-violet">
+                <span>風險分數</span>
+                <strong id="risk-score">63 / 100</strong>
+                <p id="risk-note">成長型配置偏高</p>
+              </article>
+              <article class="mini-card accent-emerald">
+                <span>現金流提醒</span>
+                <strong id="dividend-date">4 月 18 日</strong>
+                <p id="dividend-note">預估股息入帳 NT$ 21,300</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Allocation</p>
+                <h3>資產配置</h3>
+              </div>
+              <span class="section-meta">4 類</span>
+            </div>
+
+            <div class="allocation-card">
+              <div class="allocation-ring" id="allocation-ring">
+                <div class="ring-core">
+                  <span id="allocation-focus-label">股票</span>
+                  <strong id="allocation-focus-value">46%</strong>
+                </div>
+              </div>
+
+              <div class="allocation-list" id="allocation-list"></div>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Holdings</p>
+                <h3>我的投資標的</h3>
+              </div>
+              <a href="#">管理</a>
+            </div>
+
+            <div class="holding-filters" aria-label="投資標的篩選">
+              <button class="filter-chip active" data-filter="all" type="button">全部</button>
+              <button class="filter-chip" data-filter="stock" type="button">股票</button>
+              <button class="filter-chip" data-filter="etf" type="button">ETF</button>
+              <button class="filter-chip" data-filter="bond" type="button">債券</button>
+            </div>
+
+            <div class="holding-list" id="holding-list"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Insight</p>
+                <h3>標的明細</h3>
+              </div>
+            </div>
+
+            <article class="detail-card">
+              <div class="detail-top">
+                <div>
+                  <p class="label" id="detail-type">Taiwan Equity</p>
+                  <h3 id="detail-name">2330 台積電</h3>
+                </div>
+                <span class="trend-chip positive" id="detail-return">+14.6%</span>
+              </div>
+              <p class="detail-summary" id="detail-summary">
+                AI 與高效能運算需求持續支撐獲利預期，短線波動可接受，但集中度需控制。
+              </p>
+              <div class="detail-metrics">
+                <article>
+                  <span>持倉市值</span>
+                  <strong id="detail-value">NT$ 2.98M</strong>
+                </article>
+                <article>
+                  <span>配置占比</span>
+                  <strong id="detail-weight">23.9%</strong>
+                </article>
+                <article>
+                  <span>年度股息</span>
+                  <strong id="detail-dividend">NT$ 52K</strong>
+                </article>
+              </div>
+            </article>
+          </section>
+
+          <nav class="bottom-nav" aria-label="主要功能">
+            <a class="nav-item active" href="#">總覽</a>
+            <a class="nav-item" href="#">市場</a>
+            <a class="nav-item nav-center" href="#">+</a>
+            <a class="nav-item" href="#">分析</a>
+            <a class="nav-item" href="#">設定</a>
+          </nav>
+        </main>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
